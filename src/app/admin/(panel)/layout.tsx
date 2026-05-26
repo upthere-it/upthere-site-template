@@ -1,10 +1,10 @@
 import Link from "next/link";
 
 const NAV_ITEMS = [
-  { href: "/admin/services", label: "Servizi" },
   { href: "/admin/content", label: "Contenuti Pagine" },
   { href: "/admin/company", label: "Dati Aziendali" },
   { href: "/admin/seo", label: "SEO Pagine" },
+  // TODO: aggiungere voci specifiche del progetto (es. servizi, prodotti)
 ];
 
 export default function AdminPanelLayout({
@@ -21,7 +21,7 @@ export default function AdminPanelLayout({
             ADMIN PANEL
           </span>
           <span className="block text-lg font-bold text-white leading-tight">
-            GE.CO.S.
+            {/* TODO: nome progetto */}
           </span>
         </div>
 

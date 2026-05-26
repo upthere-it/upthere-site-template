@@ -1,33 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  /* ── PRIMARY: verde brand (scala Figma 50 → 950) ─────── */
-  --color-primary-50:  #E9FFF2;
-  --color-primary-100: #CCFFE7;
-  --color-primary-200: #9EFFCF;
-  --color-primary-300: #5AFFAD;
-  --color-primary-400: #1AFF84;
-  --color-primary-500: #00F864;
-  --color-primary-600: #00CA4E;
-  --color-primary-700: #00983F;
-  --color-primary-800: #007336;
-  --color-primary-900: #00592E;
-  --color-primary-950: #00341A;
-  --color-primary:     #00592E;   /* DEFAULT = primary-900 (Figma Frame 17) */
+  /* ── PRIMARY: colore brand principale (scala 50 → 950) ── */
+  /* TODO: da Figma — sostituire tutti i valori con la palette del progetto */
+  --color-primary-50:  /* TODO: da Figma */;
+  --color-primary-100: /* TODO: da Figma */;
+  --color-primary-200: /* TODO: da Figma */;
+  --color-primary-300: /* TODO: da Figma */;
+  --color-primary-400: /* TODO: da Figma */;
+  --color-primary-500: /* TODO: da Figma */;
+  --color-primary-600: /* TODO: da Figma */;
+  --color-primary-700: /* TODO: da Figma */;
+  --color-primary-800: /* TODO: da Figma */;
+  --color-primary-900: /* TODO: da Figma */;
+  --color-primary-950: /* TODO: da Figma */;
+  --color-primary:     /* TODO: da Figma — DEFAULT (es. primary-900) */;
 
-  /* ── SECONDARY: lime/giallo-verde (scala Figma 50 → 950) */
-  --color-secondary-50:  #FDFFE2;
-  --color-secondary-100: #F8FEC2;
-  --color-secondary-200: #EEFC8F;
-  --color-secondary-300: #DEF654;
-  --color-secondary-400: #C4E719;
-  --color-secondary-500: #A9CC11;
-  --color-secondary-600: #809E0C;
-  --color-secondary-700: #5E750E;
-  --color-secondary-800: #495A11;
-  --color-secondary-900: #3C4B13;
-  --color-secondary-950: #212908;
-  --color-secondary:     #C4E719;   /* DEFAULT = secondary-400 */
+  /* ── SECONDARY: colore brand secondario (scala 50 → 950) */
+  /* TODO: da Figma */
+  --color-secondary-50:  /* TODO: da Figma */;
+  --color-secondary-100: /* TODO: da Figma */;
+  --color-secondary-200: /* TODO: da Figma */;
+  --color-secondary-300: /* TODO: da Figma */;
+  --color-secondary-400: /* TODO: da Figma */;
+  --color-secondary-500: /* TODO: da Figma */;
+  --color-secondary-600: /* TODO: da Figma */;
+  --color-secondary-700: /* TODO: da Figma */;
+  --color-secondary-800: /* TODO: da Figma */;
+  --color-secondary-900: /* TODO: da Figma */;
+  --color-secondary-950: /* TODO: da Figma */;
+  --color-secondary:     /* TODO: da Figma — DEFAULT */;
 
   /* ── GRAY: neutrali (scala "Black" Figma 50 → 950) ───── */
   --color-gray-50:  #f6f6f6;
@@ -60,15 +62,17 @@
   --color-success: #008838;
   --color-warning: #E8C012;   /* Figma variable Accent/Warning */
 
-  /* ── ALIAS LEGACY (backward compat, puntano a scale) ─── */
-  --color-accent:       #DEF654;   /* = secondary-300 (Figma CTA button bg) */
-  --color-accent-dark:  #A9CC11;   /* = secondary-500 (Figma BoxAiuto bg, Occhiello border) */
-  --color-accent-light: #EEFC8F;   /* = secondary-200 (Figma Occhiello/BoxDati light bg) */
+  /* ── ALIAS (puntano a scale) ────────────────────────── */
+  /* TODO: da Figma — assegnare ai valori della palette del progetto */
+  --color-accent:       /* TODO: da Figma */;   /* colore CTA button */
+  --color-accent-dark:  /* TODO: da Figma */;
+  --color-accent-light: /* TODO: da Figma */;
   --color-white: #ffffff;
 
   /* ── TIPOGRAFIA ──────────────────────────────────────── */
-  --font-sans:    "Inter", sans-serif;
-  --font-heading: "Inter", sans-serif;
+  /* TODO: da Figma — sostituire con i font del progetto */
+  --font-sans:    /* TODO: da Figma */, sans-serif;
+  --font-heading: /* TODO: da Figma */, sans-serif;
 
   /* ── RAGGI ───────────────────────────────────────────── */
   --radius-sm: 4px;
@@ -99,7 +103,8 @@
 
 @layer components {
   .container-boxed {
-    max-width: 1152px;
+    /* TODO: verificare larghezza dal mockup Figma (di solito 1140px) */
+    max-width: 1140px;
     margin-left: auto;
     margin-right: auto;
     padding-left: 1.5rem;

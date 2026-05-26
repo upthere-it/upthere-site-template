@@ -13,8 +13,9 @@ require('./db');
 
 const messagesRouter = require('./routes/messages');
 const companyRouter = require('./routes/company');
-const servicesRouter = require('./routes/services');
 const seoRouter = require('./routes/seo');
+// Aggiungere qui router per entità specifiche del progetto (es. services)
+// const servicesRouter = require('./routes/_examples/services');
 
 const app = express();
 const PORT = Number(process.env.BACKEND_PORT) || 3001;
@@ -42,8 +43,8 @@ app.get('/api/v1/health', (req, res) => {
 // Routers
 app.use('/api/v1/messages', messagesRouter);
 app.use('/api/v1/company', companyRouter);
-app.use('/api/v1/services', servicesRouter);
 app.use('/api/v1/seo', seoRouter);
+// app.use('/api/v1/services', servicesRouter);
 
 // 404
 app.use((req, res) => {
@@ -60,7 +61,7 @@ app.use((err, req, res, _next) => {
 
 app.listen(PORT, () => {
   // eslint-disable-next-line no-console
-  console.log(`[gecos-backend] listening on http://localhost:${PORT}`);
+  console.log(`[app-backend] listening on http://localhost:${PORT}`);
   // eslint-disable-next-line no-console
-  console.log(`[gecos-backend] CORS origin: ${FRONTEND_URL}`);
+  console.log(`[app-backend] CORS origin: ${FRONTEND_URL}`);
 });

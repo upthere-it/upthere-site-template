@@ -3,14 +3,14 @@
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 
+// TODO: adattare i campi al progetto — aggiungere/rimuovere secondo necessità
 export interface CompanyData {
   tagline: string;
-  sedeOperativa: { indirizzo: string; cap: string; citta: string };
-  sedeLegale: { indirizzo: string; cap: string; citta: string };
   telefoni: string[];
   emails: string[];
   social: { instagram: string; facebook: string };
   copyright: string;
+  [key: string]: unknown;
 }
 
 interface Props {
@@ -27,15 +27,6 @@ export default function CompanyForm({ initialData }: Props) {
   function resetFeedback() {
     setError("");
     setSuccess(false);
-  }
-
-  function updateSede(
-    which: "sedeOperativa" | "sedeLegale",
-    field: "indirizzo" | "cap" | "citta",
-    value: string
-  ) {
-    setForm((p) => ({ ...p, [which]: { ...p[which], [field]: value } }));
-    resetFeedback();
   }
 
   function updateSocial(field: "instagram" | "facebook", value: string) {
@@ -76,7 +67,6 @@ export default function CompanyForm({ initialData }: Props) {
     setError("");
     setSuccess(false);
 
-    // pulizia: rimuovi stringhe vuote da array
     const payload: CompanyData = {
       ...form,
       telefoni: form.telefoni.map((s) => s.trim()).filter(Boolean),
@@ -118,93 +108,9 @@ export default function CompanyForm({ initialData }: Props) {
             setForm((p) => ({ ...p, tagline: e.target.value }));
             resetFeedback();
           }}
-          placeholder="Es. Specialisti del verde urbano"
+          placeholder="Es. Il tuo slogan aziendale"
           className="w-full border border-gray-300 px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary"
         />
-      </fieldset>
-
-      {/* Sede operativa */}
-      <fieldset className="bg-white border border-gray-200 p-6">
-        <legend className="text-xs font-bold text-gray-500 uppercase tracking-wide px-1 mb-4">
-          Sede operativa
-        </legend>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="sm:col-span-2">
-            <label className="block text-xs font-bold text-primary uppercase tracking-wide mb-1">
-              Indirizzo
-            </label>
-            <input
-              type="text"
-              value={form.sedeOperativa.indirizzo}
-              onChange={(e) => updateSede("sedeOperativa", "indirizzo", e.target.value)}
-              className="w-full border border-gray-300 px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-primary uppercase tracking-wide mb-1">
-              CAP
-            </label>
-            <input
-              type="text"
-              value={form.sedeOperativa.cap}
-              onChange={(e) => updateSede("sedeOperativa", "cap", e.target.value)}
-              className="w-full border border-gray-300 px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary font-mono"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-primary uppercase tracking-wide mb-1">
-              Città
-            </label>
-            <input
-              type="text"
-              value={form.sedeOperativa.citta}
-              onChange={(e) => updateSede("sedeOperativa", "citta", e.target.value)}
-              className="w-full border border-gray-300 px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary"
-            />
-          </div>
-        </div>
-      </fieldset>
-
-      {/* Sede legale */}
-      <fieldset className="bg-white border border-gray-200 p-6">
-        <legend className="text-xs font-bold text-gray-500 uppercase tracking-wide px-1 mb-4">
-          Sede legale
-        </legend>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="sm:col-span-2">
-            <label className="block text-xs font-bold text-primary uppercase tracking-wide mb-1">
-              Indirizzo
-            </label>
-            <input
-              type="text"
-              value={form.sedeLegale.indirizzo}
-              onChange={(e) => updateSede("sedeLegale", "indirizzo", e.target.value)}
-              className="w-full border border-gray-300 px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-primary uppercase tracking-wide mb-1">
-              CAP
-            </label>
-            <input
-              type="text"
-              value={form.sedeLegale.cap}
-              onChange={(e) => updateSede("sedeLegale", "cap", e.target.value)}
-              className="w-full border border-gray-300 px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary font-mono"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-primary uppercase tracking-wide mb-1">
-              Città
-            </label>
-            <input
-              type="text"
-              value={form.sedeLegale.citta}
-              onChange={(e) => updateSede("sedeLegale", "citta", e.target.value)}
-              className="w-full border border-gray-300 px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary"
-            />
-          </div>
-        </div>
       </fieldset>
 
       {/* Telefoni */}
@@ -258,7 +164,7 @@ export default function CompanyForm({ initialData }: Props) {
                 type="email"
                 value={em}
                 onChange={(e) => updateArrayItem("emails", i, e.target.value)}
-                placeholder="info@gecos.it"
+                placeholder="info@esempio.it"
                 className="flex-1 border border-gray-300 px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary"
               />
               <button
@@ -328,7 +234,7 @@ export default function CompanyForm({ initialData }: Props) {
             setForm((p) => ({ ...p, copyright: e.target.value }));
             resetFeedback();
           }}
-          placeholder="© 2026 GE.CO.S. S.r.l. - P.IVA …"
+          placeholder="© 2026 Nome Azienda S.r.l. - P.IVA …"
           className="w-full border border-gray-300 px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary resize-y"
         />
       </fieldset>

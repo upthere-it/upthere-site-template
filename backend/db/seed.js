@@ -12,24 +12,16 @@ const db = require('./index');
 const MESSAGES_PATH = path.join(__dirname, '..', '..', 'messages', 'it.json');
 const SITE_CONTENT_PATH = path.join(__dirname, '..', '..', 'src', 'data', 'site-content.json');
 
+// TODO: compilare con i dati reali del progetto
 const COMPANY_DATA = {
-  tagline: 'Gestione Costruzioni Servizi S.r.l.',
-  sedeOperativa: { indirizzo: "Via Monte d'Oro n. 30", cap: '00071', citta: 'Pomezia (RM)' },
-  sedeLegale: { indirizzo: 'Via Anchise n. 9', cap: '00071', citta: 'Pomezia (RM)' },
-  telefoni: ['069107142', '0691603098'],
-  emails: [
-    'info@gecospomezia.it',
-    'ufficiotecnico@gecospomezia.it',
-    'amministrazione@gecospomezia.it',
-    'sgi@gecospomezia.it',
-    'gecos@pec.it',
-  ],
+  tagline: '',
+  telefoni: [],
+  emails: [],
   social: {
-    instagram: 'https://www.instagram.com',
-    facebook: 'https://www.facebook.com',
+    instagram: '',
+    facebook: '',
   },
-  copyright:
-    '© 2026 GE.CO.S. S.r.l. Tutti i diritti riservati - C.F., P.IVA, C.C.I.A.A.: 07554601000 - Iscrizione REA: RM-1040431',
+  copyright: '',
 };
 
 function readJson(filePath) {
@@ -41,7 +33,6 @@ function resetTables() {
   db.exec(`
     DROP TABLE IF EXISTS page_content;
     DROP TABLE IF EXISTS company_data;
-    DROP TABLE IF EXISTS services;
     DROP TABLE IF EXISTS page_seo;
   `);
   // re-run migrations
@@ -62,24 +53,6 @@ function seedMessages() {
   });
   tx(Object.entries(messages));
   return Object.keys(messages).length;
-}
-
-function seedServices() {
-  const siteContent = readJson(SITE_CONTENT_PATH);
-  const services = Array.isArray(siteContent.services) ? siteContent.services : [];
-  const insert = db.prepare(
-    `INSERT INTO services (slug, sort_order, data, updated_at)
-     VALUES (?, ?, ?, datetime('now'))`
-  );
-  const tx = db.transaction((items) => {
-    for (const svc of items) {
-      const { slug, order, ...rest } = svc;
-      if (!slug) continue;
-      insert.run(slug, typeof order === 'number' ? order : 0, JSON.stringify(rest));
-    }
-  });
-  tx(services);
-  return services.length;
 }
 
 function seedSeo() {
@@ -114,9 +87,6 @@ function main() {
   console.log('[seed] seeding messages…');
   const m = seedMessages();
   console.log(`[seed]   inserted ${m} page_content rows`);
-  console.log('[seed] seeding services…');
-  const s = seedServices();
-  console.log(`[seed]   inserted ${s} services rows`);
   console.log('[seed] seeding SEO…');
   const seoCount = seedSeo();
   console.log(`[seed]   inserted ${seoCount} page_seo rows`);

@@ -2,16 +2,17 @@ import itMessages from "../../messages/it.json";
 
 const BASE = process.env.CONTENT_API_URL;
 
+// TODO: adattare al progetto — aggiungere/rimuovere campi secondo necessità
 export interface CompanyData {
   tagline: string;
-  sedeOperativa: { indirizzo: string; cap: string; citta: string };
-  sedeLegale: { indirizzo: string; cap: string; citta: string };
   telefoni: string[];
   emails: string[];
   social: { instagram: string; facebook: string };
   copyright: string;
+  [key: string]: unknown;
 }
 
+// Esempio di interfaccia per entità ricorrenti — adattare al progetto
 export interface ServiceItem {
   dbId?: number;
   id: string;

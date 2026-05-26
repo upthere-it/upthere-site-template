@@ -7,21 +7,13 @@ export const dynamic = "force-dynamic";
 
 const CONTENT_API_URL = process.env.CONTENT_API_URL;
 
+// TODO: aggiungere le pagine del progetto
 const PAGE_LABELS: Record<string, string> = {
-  home: "Home",
-  chiSiamo: "Chi siamo",
-  servizi: "Servizi",
-  certificazioni: "Certificazioni",
-  faqs: "FAQ",
-  contatti: "Contatti",
-  conferma: "Conferma invio form",
-  whistleblowing: "Whistleblowing",
   nav: "Menu navigazione",
   footer: "Footer",
 };
 
 async function getMessages(): Promise<Record<string, unknown> | null> {
-  // Prova backend se configurato
   if (CONTENT_API_URL) {
     try {
       const res = await fetch(`${CONTENT_API_URL}/api/v1/messages/it`, { cache: "no-store" });
@@ -30,7 +22,6 @@ async function getMessages(): Promise<Record<string, unknown> | null> {
       // Cade al fallback locale
     }
   }
-  // Fallback locale
   return readLocalMessages();
 }
 

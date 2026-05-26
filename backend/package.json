@@ -1,8 +1,8 @@
 {
-  "name": "gecos-backend",
+  "name": "app-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "Backend Express + better-sqlite3 per il sito GE.CO.S.",
+  "description": "Backend Express + better-sqlite3 per contenuti CMS.",
   "main": "server.js",
   "engines": {
     "node": ">=22"

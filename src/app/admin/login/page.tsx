@@ -22,7 +22,7 @@ export default function AdminLoginPage() {
       });
 
       if (res.ok) {
-        router.push("/admin/services");
+        router.push("/admin/content");
         router.refresh();
       } else {
         const data = await res.json();
@@ -42,7 +42,7 @@ export default function AdminLoginPage() {
           <span className="inline-block bg-primary px-3 py-1 text-xs font-bold tracking-widest text-secondary uppercase mb-4">
             ADMIN
           </span>
-          <h1 className="text-2xl font-bold text-primary">GE.CO.S. Admin</h1>
+          <h1 className="text-2xl font-bold text-primary">Admin Panel</h1>
           <p className="text-sm text-gray-500 mt-1">Accesso riservato</p>
         </div>
 

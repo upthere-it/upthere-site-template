@@ -5,20 +5,20 @@ const RUN_ENV_MAP = {
     local: {
         instances: 2,
         max_memory_restart: "250M",
-        port: "9999",
-        backendPort: "9998",
+        port: "XXXX",       // TODO: scegliere porta libera per il frontend
+        backendPort: "YYYY", // TODO: scegliere porta libera per il backend
     },
     dev: {
         instances: 2,
         max_memory_restart: "250M",
-        port: "9999",
-        backendPort: "9998",
+        port: "XXXX",
+        backendPort: "YYYY",
     },
     prod: {
         instances: 4,
         max_memory_restart: "1000M",
-        port: "9999",
-        backendPort: "9998",
+        port: "XXXX",
+        backendPort: "YYYY",
     },
 };
 
@@ -31,7 +31,7 @@ const env = RUN_ENV_MAP[argEnv];
 module.exports = {
     apps: [
         {
-            name: "gecos-backend",
+            name: "APP_NAME-backend", // TODO: rinomina con il nome del progetto
             cwd: "./backend",
             script: "server.js",
             env_local: {
@@ -51,7 +51,7 @@ module.exports = {
             },
         },
         {
-            name: "9999.gecos",
+            name: "XXXX.APP_NAME", // TODO: rinomina con porta.nome-progetto
             exec_mode: "cluster",
             instances: env.instances,
             max_memory_restart: env.max_memory_restart,
@@ -59,20 +59,20 @@ module.exports = {
             args: "start",
             port: env.port,
             env_local: {
-                NODE_PORT: "9999",
-                PORT: "9999",
+                NODE_PORT: "XXXX",
+                PORT: "XXXX",
                 APP_ENV: "local",
                 CONTENT_API_URL: `http://localhost:${env.backendPort}`,
             },
             env_dev: {
-                NODE_PORT: "9999",
-                PORT: "9999",
+                NODE_PORT: "XXXX",
+                PORT: "XXXX",
                 APP_ENV: "dev",
                 CONTENT_API_URL: `http://localhost:${env.backendPort}`,
             },
             env_prod: {
-                NODE_PORT: "9999",
-                PORT: "9999",
+                NODE_PORT: "XXXX",
+                PORT: "XXXX",
                 APP_ENV: "prod",
                 CONTENT_API_URL: `http://localhost:${env.backendPort}`,
             },

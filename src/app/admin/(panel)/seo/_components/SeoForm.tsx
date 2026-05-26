@@ -99,7 +99,7 @@ export default function SeoForm({ pageKey, pageLabel, initialSeo }: Props) {
               value={form.metaTitle}
               onChange={(e) => handleChange("metaTitle", e.target.value)}
               maxLength={70}
-              placeholder="Titolo pagina | GE.CO.S. S.r.l."
+              placeholder="Titolo pagina | Nome Azienda"
               className="w-full border border-gray-300 px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary"
             />
             <p className="text-xs text-gray-400 mt-0.5">
@@ -147,7 +147,7 @@ export default function SeoForm({ pageKey, pageLabel, initialSeo }: Props) {
                 type="url"
                 value={form.canonicalUrl}
                 onChange={(e) => handleChange("canonicalUrl", e.target.value)}
-                placeholder="https://gecossrl.it/it/pagina"
+                placeholder="https://esempio.it/it/pagina"
                 className="w-full border border-gray-300 px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary"
               />
             </div>

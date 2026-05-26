@@ -11,7 +11,7 @@ if (!fs.existsSync(DATA_DIR)) {
 
 const DB_FILE = process.env.DB_FILE
   ? path.resolve(process.env.DB_FILE)
-  : path.join(DATA_DIR, 'gecos.db');
+  : path.join(DATA_DIR, 'app.db');
 
 const db = new Database(DB_FILE);
 db.pragma('journal_mode = WAL');

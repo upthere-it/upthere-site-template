@@ -1,4 +1,3 @@
-import { PAGE_KEYS } from "@/lib/site-content";
 import { readSiteContent } from "@/lib/local-data";
 import SeoPageTabs from "./_components/SeoPageTabs";
 
@@ -6,24 +5,17 @@ export const dynamic = "force-dynamic";
 
 const CONTENT_API_URL = process.env.CONTENT_API_URL;
 
+// TODO: aggiungere le pagine del progetto (devono corrispondere alle chiavi in site-content.json → pages)
+const PAGE_KEYS: string[] = [];
+
 const PAGE_LABELS: Record<string, string> = {
-  home: "Home",
-  "chi-siamo": "Chi siamo",
-  servizi: "Servizi",
-  certificazioni: "Certificazioni",
-  faqs: "FAQs",
-  contatti: "Contatti",
-  whistleblowing: "Whistleblowing",
-  "privacy-policy": "Privacy Policy",
-  "cookie-policy": "Cookie Policy",
-  conferma: "Conferma",
+  // TODO: es. home: "Home", "chi-siamo": "Chi siamo"
 };
 
 async function getSeoData(): Promise<{
   data: Record<string, Record<string, string>>;
   fromBackend: boolean;
 }> {
-  // Prova backend se configurato
   if (CONTENT_API_URL) {
     try {
       const res = await fetch(`${CONTENT_API_URL}/api/v1/seo`, { cache: "no-store" });
@@ -34,7 +26,6 @@ async function getSeoData(): Promise<{
       // Cade al fallback locale
     }
   }
-  // Fallback locale (lettura dinamica, riflette le ultime modifiche)
   try {
     const content = await readSiteContent();
     const pages = content.pages as Record<string, { seo: Record<string, string> }>;
@@ -71,7 +62,13 @@ export default async function AdminSeoPage() {
         )}
       </div>
 
-      <SeoPageTabs pages={pagesData} />
+      {pagesData.length === 0 ? (
+        <p className="text-sm text-gray-400 italic">
+          Nessuna pagina configurata. Aggiungere le chiavi in PAGE_KEYS e PAGE_LABELS.
+        </p>
+      ) : (
+        <SeoPageTabs pages={pagesData} />
+      )}
     </div>
   );
 }
