@@ -45,6 +45,7 @@ export async function PUT(
       const text = await upstream.text();
       const data = text ? safeJson(text) : null;
       if (upstream.ok) {
+        revalidatePath("/[locale]", "layout");
         revalidatePath("/admin/seo");
         return NextResponse.json(data ?? { ok: true });
       }
@@ -59,6 +60,7 @@ export async function PUT(
 
   try {
     await localUpdateSeo(pageKey, body as SeoData);
+    revalidatePath("/[locale]", "layout");
     revalidatePath("/admin/seo");
     return NextResponse.json({ ok: true });
   } catch (err) {

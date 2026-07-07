@@ -9,9 +9,28 @@ const EMPTY_COMPANY: CompanyData = {
   tagline: "",
   telefoni: [],
   emails: [],
-  social: { instagram: "", facebook: "" },
+  indirizzo: "",
+  social: { instagram: "", facebook: "", linkedin: "" },
   copyright: "",
 };
+
+// Normalizza preservando TUTTI i campi (incl. indirizzo e social.linkedin),
+// che prima venivano scartati in lettura → campo vuoto nel backoffice.
+function normalizeCompany(src: Partial<CompanyData>): CompanyData {
+  const social = (src.social ?? {}) as CompanyData["social"];
+  return {
+    tagline: (src.tagline as string) ?? "",
+    telefoni: Array.isArray(src.telefoni) ? (src.telefoni as string[]) : [],
+    emails: Array.isArray(src.emails) ? (src.emails as string[]) : [],
+    indirizzo: (src.indirizzo as string) ?? "",
+    social: {
+      instagram: social?.instagram ?? "",
+      facebook: social?.facebook ?? "",
+      linkedin: social?.linkedin ?? "",
+    },
+    copyright: (src.copyright as string) ?? "",
+  };
+}
 
 async function getCompany(): Promise<{ data: CompanyData; error: string | null }> {
   if (CONTENT_API_URL) {
@@ -19,19 +38,7 @@ async function getCompany(): Promise<{ data: CompanyData; error: string | null }
       const res = await fetch(`${CONTENT_API_URL}/api/v1/company`, { cache: "no-store" });
       if (res.ok) {
         const json = (await res.json()) as Partial<CompanyData>;
-        return {
-          data: {
-            tagline: (json.tagline as string) ?? "",
-            telefoni: Array.isArray(json.telefoni) ? json.telefoni as string[] : [],
-            emails: Array.isArray(json.emails) ? json.emails as string[] : [],
-            social: {
-              instagram: (json.social as { instagram: string; facebook: string })?.instagram ?? "",
-              facebook: (json.social as { instagram: string; facebook: string })?.facebook ?? "",
-            },
-            copyright: (json.copyright as string) ?? "",
-          },
-          error: null,
-        };
+        return { data: normalizeCompany(json), error: null };
       }
     } catch {
       // Cade al fallback locale
@@ -40,16 +47,7 @@ async function getCompany(): Promise<{ data: CompanyData; error: string | null }
 
   try {
     const local = await readLocalCompany();
-    return {
-      data: {
-        tagline: (local.tagline as string) ?? "",
-        telefoni: Array.isArray(local.telefoni) ? (local.telefoni as string[]) : [],
-        emails: Array.isArray(local.emails) ? (local.emails as string[]) : [],
-        social: (local.social as CompanyData["social"]) ?? { instagram: "", facebook: "" },
-        copyright: (local.copyright as string) ?? "",
-      },
-      error: null,
-    };
+    return { data: normalizeCompany(local as Partial<CompanyData>), error: null };
   } catch {
     return { data: EMPTY_COMPANY, error: null };
   }

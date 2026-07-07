@@ -2,6 +2,7 @@
   "tagline": "",
   "telefoni": [],
   "emails": [],
-  "social": { "instagram": "", "facebook": "" },
+  "indirizzo": "",
+  "social": { "instagram": "", "facebook": "", "linkedin": "" },
   "copyright": ""
 }

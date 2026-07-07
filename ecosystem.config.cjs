@@ -1,80 +1,79 @@
+// PM2 ecosystem — TEMPLATE
+// Avvia DUE processi: il backend Express (CMS) e il frontend Next.js.
+// Le porte sono guidate dalle variabili d'ambiente (con default), così non
+// vanno hardcodate: imposta BACKEND_PORT e FRONTEND_PORT in .env.
+require('dotenv').config({ path: require('path').resolve(__dirname, '.env') });
+
+// TODO: rinomina con il nome del progetto (es. "acme" → 9990.backend-acme / 9991.site-acme)
+const APP_NAME = "APP_NAME";
+
+// TODO: scegliere porte libere sul server (non riusare porte di altri siti)
+const BACKEND_PORT = process.env.BACKEND_PORT || "9990";
+const FRONTEND_PORT = process.env.FRONTEND_PORT || process.env.PORT || "9991";
+const CONTENT_API_URL = `http://localhost:${BACKEND_PORT}`;
+
 const argEnvIndex = process.argv.indexOf("--env");
-let argEnv = (argEnvIndex !== -1 && process.argv[argEnvIndex + 1]) || "";
+let argEnv = (argEnvIndex !== -1 && process.argv[argEnvIndex + 1]) || "prod";
 
 const RUN_ENV_MAP = {
-    local: {
-        instances: 2,
-        max_memory_restart: "250M",
-        port: "XXXX",       // TODO: scegliere porta libera per il frontend
-        backendPort: "YYYY", // TODO: scegliere porta libera per il backend
-    },
-    dev: {
-        instances: 2,
-        max_memory_restart: "250M",
-        port: "XXXX",
-        backendPort: "YYYY",
-    },
-    prod: {
-        instances: 4,
-        max_memory_restart: "1000M",
-        port: "XXXX",
-        backendPort: "YYYY",
-    },
+    local: { instances: 1, max_memory_restart: "300M" },
+    dev: { instances: 2, max_memory_restart: "400M" },
+    prod: { instances: 4, max_memory_restart: "1000M" },
 };
-
-if (!(argEnv in RUN_ENV_MAP)) {
-    argEnv = "prod";
-}
-
+if (!(argEnv in RUN_ENV_MAP)) argEnv = "prod";
 const env = RUN_ENV_MAP[argEnv];
 
 module.exports = {
     apps: [
+        // ── Backend Express + SQLite ──────────────────────────────
         {
-            name: "APP_NAME-backend", // TODO: rinomina con il nome del progetto
+            name: `${BACKEND_PORT}.backend-${APP_NAME}`,
             cwd: "./backend",
             script: "server.js",
+            instances: 1,
+            exec_mode: "fork",
+            max_memory_restart: "300M",
             env_local: {
                 NODE_ENV: "development",
-                BACKEND_PORT: RUN_ENV_MAP.local.backendPort,
+                BACKEND_PORT,
                 APP_ENV: "local",
             },
             env_dev: {
                 NODE_ENV: "production",
-                BACKEND_PORT: RUN_ENV_MAP.dev.backendPort,
+                BACKEND_PORT,
                 APP_ENV: "dev",
             },
             env_prod: {
                 NODE_ENV: "production",
-                BACKEND_PORT: RUN_ENV_MAP.prod.backendPort,
+                BACKEND_PORT,
                 APP_ENV: "prod",
             },
         },
+        // ── Frontend Next.js ──────────────────────────────────────
         {
-            name: "XXXX.APP_NAME", // TODO: rinomina con porta.nome-progetto
+            name: `${FRONTEND_PORT}.site-${APP_NAME}`,
+            script: "node_modules/next/dist/bin/next",
+            args: "start",
             exec_mode: "cluster",
             instances: env.instances,
             max_memory_restart: env.max_memory_restart,
-            script: "node_modules/next/dist/bin/next",
-            args: "start",
-            port: env.port,
             env_local: {
-                NODE_PORT: "XXXX",
-                PORT: "XXXX",
+                NODE_ENV: "development",
+                PORT: FRONTEND_PORT,
                 APP_ENV: "local",
-                CONTENT_API_URL: `http://localhost:${env.backendPort}`,
+                CONTENT_API_URL,
             },
             env_dev: {
-                NODE_PORT: "XXXX",
-                PORT: "XXXX",
+                NODE_ENV: "production",
+                PORT: FRONTEND_PORT,
                 APP_ENV: "dev",
-                CONTENT_API_URL: `http://localhost:${env.backendPort}`,
+                CONTENT_API_URL,
             },
             env_prod: {
-                NODE_PORT: "XXXX",
-                PORT: "XXXX",
+                NODE_ENV: "production",
+                PORT: FRONTEND_PORT,
                 APP_ENV: "prod",
-                CONTENT_API_URL: `http://localhost:${env.backendPort}`,
+                CONTENT_API_URL,
             },
         },
     ],

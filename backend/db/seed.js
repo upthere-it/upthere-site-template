@@ -11,18 +11,7 @@ const db = require('./index');
 
 const MESSAGES_PATH = path.join(__dirname, '..', '..', 'messages', 'it.json');
 const SITE_CONTENT_PATH = path.join(__dirname, '..', '..', 'src', 'data', 'site-content.json');
-
-// TODO: compilare con i dati reali del progetto
-const COMPANY_DATA = {
-  tagline: '',
-  telefoni: [],
-  emails: [],
-  social: {
-    instagram: '',
-    facebook: '',
-  },
-  copyright: '',
-};
+const COMPANY_PATH = path.join(__dirname, '..', '..', 'src', 'data', 'company.json');
 
 function readJson(filePath) {
   const raw = fs.readFileSync(filePath, 'utf8');
@@ -51,8 +40,10 @@ function seedMessages() {
       insert.run('it', page, JSON.stringify(content));
     }
   });
-  tx(Object.entries(messages));
-  return Object.keys(messages).length;
+  const entries = Object.entries(messages);
+  tx(entries);
+  console.log('[seed]   sezioni:', entries.map(([k]) => k).join(', '));
+  return entries.length;
 }
 
 function seedSeo() {
@@ -62,23 +53,25 @@ function seedSeo() {
     `INSERT INTO page_seo (page, data, updated_at)
      VALUES (?, ?, datetime('now'))`
   );
+  let count = 0;
   const tx = db.transaction((entries) => {
     for (const [page, value] of entries) {
       if (!value || !value.seo) continue;
       insert.run(page, JSON.stringify(value.seo));
+      count += 1;
     }
   });
-  const entries = Object.entries(pages);
-  tx(entries);
-  return entries.length;
+  tx(Object.entries(pages));
+  return count;
 }
 
 function seedCompany() {
+  const company = readJson(COMPANY_PATH);
   const insert = db.prepare(
     `INSERT INTO company_data (id, data, updated_at)
      VALUES (1, ?, datetime('now'))`
   );
-  insert.run(JSON.stringify(COMPANY_DATA));
+  insert.run(JSON.stringify(company));
 }
 
 function main() {

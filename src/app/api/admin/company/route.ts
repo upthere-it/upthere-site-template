@@ -38,6 +38,7 @@ export async function PUT(req: NextRequest) {
       const text = await upstream.text();
       const data = text ? safeJson(text) : null;
       if (upstream.ok) {
+        revalidatePath("/[locale]", "layout");
         revalidatePath("/admin/company");
         return NextResponse.json(data ?? { ok: true });
       }
@@ -52,6 +53,7 @@ export async function PUT(req: NextRequest) {
 
   try {
     await writeLocalCompany(body as CompanyData);
+    revalidatePath("/[locale]", "layout");
     revalidatePath("/admin/company");
     return NextResponse.json({ ok: true });
   } catch (err) {

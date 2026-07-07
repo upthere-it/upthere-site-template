@@ -8,7 +8,8 @@ export interface CompanyData {
   tagline: string;
   telefoni: string[];
   emails: string[];
-  social: { instagram: string; facebook: string };
+  indirizzo?: string;
+  social: { instagram: string; facebook: string; linkedin?: string };
   copyright: string;
   [key: string]: unknown;
 }
@@ -29,7 +30,10 @@ export default function CompanyForm({ initialData }: Props) {
     setSuccess(false);
   }
 
-  function updateSocial(field: "instagram" | "facebook", value: string) {
+  function updateSocial(
+    field: "instagram" | "facebook" | "linkedin",
+    value: string
+  ) {
     setForm((p) => ({ ...p, social: { ...p.social, [field]: value } }));
     resetFeedback();
   }
@@ -109,6 +113,23 @@ export default function CompanyForm({ initialData }: Props) {
             resetFeedback();
           }}
           placeholder="Es. Il tuo slogan aziendale"
+          className="w-full border border-gray-300 px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary"
+        />
+      </fieldset>
+
+      {/* Indirizzo */}
+      <fieldset className="bg-white border border-gray-200 p-6">
+        <legend className="text-xs font-bold text-gray-500 uppercase tracking-wide px-1 mb-4">
+          Indirizzo
+        </legend>
+        <input
+          type="text"
+          value={form.indirizzo ?? ""}
+          onChange={(e) => {
+            setForm((p) => ({ ...p, indirizzo: e.target.value }));
+            resetFeedback();
+          }}
+          placeholder="Via Esempio, 00, Città"
           className="w-full border border-gray-300 px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary"
         />
       </fieldset>
@@ -216,6 +237,18 @@ export default function CompanyForm({ initialData }: Props) {
               value={form.social.facebook}
               onChange={(e) => updateSocial("facebook", e.target.value)}
               placeholder="https://facebook.com/..."
+              className="w-full border border-gray-300 px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold text-primary uppercase tracking-wide mb-1">
+              LinkedIn URL
+            </label>
+            <input
+              type="url"
+              value={form.social.linkedin ?? ""}
+              onChange={(e) => updateSocial("linkedin", e.target.value)}
+              placeholder="https://linkedin.com/company/..."
               className="w-full border border-gray-300 px-3 py-2 text-sm text-primary focus:outline-none focus:border-primary"
             />
           </div>
