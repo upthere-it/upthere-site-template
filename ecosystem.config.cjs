@@ -3,19 +3,19 @@ let argEnv = (argEnvIndex !== -1 && process.argv[argEnvIndex + 1]) || "";
 
 const RUN_ENV_MAP = {
     local: {
-        instances: 2,
+        instances: 1,
         max_memory_restart: "250M",
         port: "XXXX",       // TODO: scegliere porta libera per il frontend
         backendPort: "YYYY", // TODO: scegliere porta libera per il backend
     },
     dev: {
-        instances: 2,
+        instances: 1,
         max_memory_restart: "250M",
         port: "XXXX",
         backendPort: "YYYY",
     },
     prod: {
-        instances: 4,
+        instances: 1,
         max_memory_restart: "1000M",
         port: "XXXX",
         backendPort: "YYYY",
@@ -52,8 +52,8 @@ module.exports = {
         },
         {
             name: "XXXX.APP_NAME", // TODO: rinomina con porta.nome-progetto
-            exec_mode: "cluster",
-            instances: env.instances,
+            exec_mode: "fork",
+            instances: 1,
             max_memory_restart: env.max_memory_restart,
             script: "node_modules/next/dist/bin/next",
             args: "start",
